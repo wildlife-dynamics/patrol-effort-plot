@@ -58,7 +58,7 @@ requirements:
   - name: python
     version: "3.12.*"
   - name: ecoscope-platform
-    version: ">=2.39.4, <2.40.0"
+    version: ">=2.49.0,<3.0.0"
     channel: https://repo.prefix.dev/ecoscope-workflows/
   # ecoscope-platform already declares these exact lonboard and pydeck
   # dependencies; they are re-stated here with their channel as a workaround
@@ -905,6 +905,7 @@ workflow:
     partial:
       df: ${{ workflow.combined_df.return }}
       columns: ["patrol_serial_number", "patrol_type", "patrol_subject", "patrol_team_name"]
+      skip_missing: false
 
   # Member / Asset as a Group Data grouper or as the Compares category: one
   # row per list element (full credit per member or asset; leg_member_days
@@ -1003,6 +1004,7 @@ workflow:
       plot_style: ${{ workflow.plot_style.return }}
       layout_style: ${{ workflow.layout_style.return }}
       widget_id: ${{ workflow.set_chart_title.return }}
+      output_type: "html"
     mapvalues:
       argnames: dataframe
       argvalues: ${{ workflow.split_combined.return }}
